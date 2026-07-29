@@ -4,6 +4,68 @@ AI-powered investment research platform for **WNBA** and **NWSL** opportunities.
 Identifies and scores target investors, demonstrates market returns with live data,
 and generates personalized outreach materials — all backed by GPT-4o.
 
+## Problem Statement
+
+Women's sports are experiencing rapid growth, but investors face challenges identifying different opportunities, evaluating the market potential, and connecting with the right stakeholders. Investment research is often fragmented across different sources, requiring significant manual analysis of market trends, financial data, and investor networks. 
+
+Juggernaut addresses this challenge by automating the investment research process with AI agents. 
+
+## Solution Description
+
+Juggernaut AI provides an end-to-end investment itelligence platform that:
+
+-Analyzes women's sports market trends and growth opportunities
+-Evaluates potential investment returns using financial projections
+-Identifies and scores relevant investors based on strategic fit
+-Generates personalized investor outreach materials
+
+##Solution Description
+
+Juggernnaut AI provides an end-to-end investment intelligence platform that:
+
+- Analyzes women's sports market trends and growth opportunities
+- Evaluates potential investment returns using financial projections
+- Identifies and scores relevant investors based on strategic fit
+- Generates personalized investor outreach materials
+
+The platform transforms complex market data into actionable investment insights.
+
+**## AI Approach & Architecture**
+
+Juggernaut uses a multi-agent AI architecture powered by GPT-4o:
+
+### Market Analysis Agent
+Analyzes league trends, market growth, and investment opportunities using collected sports and market data.
+
+### Return Prediction Agent
+Evaluates investment scenarios and generates projected financial outcomes including ROI, IRR, and MOIC analysis.
+
+### Investor Discovery Agent
+Identifies and ranks potential investors based on investment profile, relevance, and strategic alignment.
+
+### Outreach Agent
+Creates personalized investor communications and materials based on discovered opportunities.
+
+The agents operate through a FastAPI backend connected to PostgreSQL, Redis, Celery, and a React dashboard.
+
+## IBM Bob Development
+
+IBM Bob was used as the primary development tool throughout the project.
+
+Bob supported:
+- AI agent architecture design
+- Backend and frontend development
+- Debugging and system improvements
+- Security enhancements
+- Testing and validation
+- Production deployment preparation
+
+## Selected Challenge Theme
+
+**Wildcard Challenge**
+
+Juggernaut AI demonstrates how AI agents can transform complex research workflows by combining market analysis, financial intelligence, investor discovery, and automated communication into one integrated platform.
+
 ---
 
 ## Architecture
