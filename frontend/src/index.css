@@ -2,46 +2,239 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Fonts ───────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ── Base reset ──────────────────────────────────────────────────────────── */
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  color-scheme: light;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  min-height: 100vh;
+  width: 100%;
 }
 
 body {
-  margin: 0;
+  background-color: #f6f8fa;
+  color: #24292f;
+}
+
+/* ── Layout shell ────────────────────────────────────────────────────────── */
+.app-shell {
   display: flex;
-  place-items: center;
-  min-width: 320px;
   min-height: 100vh;
 }
 
-#root {
-  width: 100%;
-  min-height: 100vh;
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: #0d1117;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 40;
+  overflow-y: auto;
 }
 
+.main-content {
+  margin-left: 220px;
+  flex: 1;
+  min-height: 100vh;
+  background: #f6f8fa;
+}
+
+@media (max-width: 768px) {
+  .sidebar      { width: 100%; height: auto; position: relative; }
+  .main-content { margin-left: 0; }
+  .app-shell    { flex-direction: column; }
+}
+
+/* ── Component layer ─────────────────────────────────────────────────────── */
 @layer components {
+
+  /* Cards */
   .card {
-    @apply bg-white dark:bg-gray-800 rounded-lg shadow-md p-6;
+    @apply bg-white rounded-lg border border-ink-200 shadow-card p-5;
   }
-  
+  .card-sm {
+    @apply bg-white rounded-lg border border-ink-200 shadow-card p-4;
+  }
+  .card-elevated {
+    @apply bg-white rounded-lg border border-ink-200 shadow-panel p-5;
+  }
+
+  /* KPI stat card */
+  .stat-card {
+    @apply bg-white rounded-lg border border-ink-200 shadow-card px-5 py-4 flex flex-col gap-1;
+  }
+  .stat-label {
+    @apply text-2xs font-semibold text-ink-400 uppercase tracking-[0.06em];
+  }
+  .stat-value {
+    @apply text-2xl font-semibold text-ink-900 leading-none tabular-nums tracking-tight;
+  }
+  .stat-sub {
+    @apply text-xs text-ink-400 leading-none mt-0.5;
+  }
+
+  /* Primary action button */
   .btn-primary {
-    @apply bg-primary-600 hover:bg-primary-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors;
+    @apply inline-flex items-center justify-center gap-1.5
+           bg-accent-600 hover:bg-accent-700 active:bg-accent-700
+           text-white text-sm font-medium
+           px-3.5 py-1.5 rounded-md
+           transition-colors duration-100
+           focus:outline-none focus:shadow-focus
+           disabled:opacity-40 disabled:cursor-not-allowed;
   }
-  
+
+  /* Secondary / outline button */
   .btn-secondary {
-    @apply bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-gray-200 font-semibold py-2 px-4 rounded-lg transition-colors;
+    @apply inline-flex items-center justify-center gap-1.5
+           bg-white hover:bg-ink-50 active:bg-ink-100
+           text-ink-700 text-sm font-medium
+           border border-ink-200 hover:border-ink-300
+           px-3.5 py-1.5 rounded-md
+           transition-colors duration-100
+           focus:outline-none focus:shadow-focus
+           disabled:opacity-40 disabled:cursor-not-allowed;
   }
+
+  /* Ghost / text button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5
+           text-ink-500 hover:text-ink-800 hover:bg-ink-100
+           text-sm font-medium
+           px-2.5 py-1.5 rounded-md
+           transition-colors duration-100
+           focus:outline-none
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  /* Form input */
+  .input {
+    @apply w-full border border-ink-200 rounded-md px-3 py-1.5 text-sm
+           bg-white text-ink-900 placeholder-ink-400
+           shadow-input
+           focus:outline-none focus:border-accent-500 focus:shadow-focus
+           transition-colors duration-100;
+  }
+  .input-label {
+    @apply block text-sm font-medium text-ink-700 mb-1;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-xs font-medium;
+  }
+  .badge-green  { @apply bg-pos-light  text-pos-text;   }
+  .badge-blue   { @apply bg-accent-100 text-accent-600; }
+  .badge-yellow { @apply bg-amber-100  text-amber-700;  }
+  .badge-red    { @apply bg-neg-light  text-neg-text;   }
+  .badge-slate  { @apply bg-ink-100    text-ink-500;    }
+  .badge-outline { @apply border border-ink-200 text-ink-600 bg-white; }
+
+  /* Recommendation grades */
+  .grade-strong-buy { @apply bg-pos text-white text-xs font-semibold px-3 py-1 rounded-md; }
+  .grade-buy        { @apply bg-accent-600 text-white text-xs font-semibold px-3 py-1 rounded-md; }
+  .grade-hold       { @apply bg-amber-500 text-white text-xs font-semibold px-3 py-1 rounded-md; }
+  .grade-sell       { @apply bg-neg text-white text-xs font-semibold px-3 py-1 rounded-md; }
+
+  /* Spinners */
+  .spinner {
+    @apply inline-block w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin;
+  }
+  .spinner-dark {
+    @apply inline-block w-3.5 h-3.5 border-2 border-ink-200 border-t-accent rounded-full animate-spin;
+  }
+
+  /* Alerts */
+  .alert-error {
+    @apply flex items-start gap-2.5 px-3.5 py-3 rounded-md text-sm
+           bg-neg-light border border-neg/20 text-neg-text;
+  }
+  .alert-info {
+    @apply px-3.5 py-3 rounded-md text-sm
+           bg-accent-50 border border-accent-200 text-accent-600;
+  }
+
+  /* Section labels */
+  .section-label {
+    @apply text-2xs font-semibold text-ink-400 uppercase tracking-[0.06em] mb-3;
+  }
+  .section-title {
+    @apply text-sm font-semibold text-ink-700 mb-3;
+  }
+
+  /* Data table */
+  .data-table { @apply w-full text-sm border-collapse; }
+  .data-table thead th {
+    @apply text-left text-2xs font-semibold text-ink-400 uppercase tracking-[0.06em]
+           border-b-2 border-ink-150 pb-2.5 px-3 bg-transparent;
+  }
+  .data-table tbody td {
+    @apply py-2.5 px-3 border-b border-ink-100 text-ink-700 text-sm;
+  }
+  .data-table tbody tr:last-child td { @apply border-b-0; }
+  .data-table tbody tr:hover td     { @apply bg-ink-50; }
+
+  /* Metric rows (key/value definition list) */
+  .metric-row {
+    @apply flex justify-between items-baseline py-2.5 text-sm
+           border-b border-ink-100 last:border-b-0;
+  }
+  .metric-row dt { @apply text-ink-500; }
+  .metric-row dd { @apply font-medium text-ink-900 tabular-nums; }
+
+  /* Insight item */
+  .insight-item {
+    @apply flex gap-3 py-3 border-b border-ink-100 last:border-b-0;
+  }
+
+  /* Page header */
+  .page-header    { @apply mb-6; }
+  .page-header h1 { @apply text-xl font-semibold text-ink-900 tracking-tight; }
+  .page-header p  { @apply mt-0.5 text-sm text-ink-500; }
+
+  /* Divider */
+  .divider { @apply border-t border-ink-100 my-4; }
+
+  /* Inline delta (positive/negative %) */
+  .delta-pos { @apply text-pos font-medium tabular-nums; }
+  .delta-neg { @apply text-neg font-medium tabular-nums; }
 }
+
+/* ── Skeleton ────────────────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0%   { background-position: -800px 0; }
+  100% { background-position:  800px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f0f3f6 25%, #e8ecf0 50%, #f0f3f6 75%);
+  background-size: 1600px 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+  border-radius: 5px;
+}
+
+/* ── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d8dee4; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #b1bac4; }
+
+/* ── Number rendering ────────────────────────────────────────────────────── */
+.tabular-nums { font-variant-numeric: tabular-nums; }
 
 /* Made with Bob */
